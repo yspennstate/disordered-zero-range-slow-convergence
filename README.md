@@ -1,4 +1,4 @@
-# Slow convergence of the disordered totally asymmetric zero-range process to its critical law: a lower bound of order t^-k/(k+1), and no uniform rate for the averaged quenched distance
+# Slow convergence of the disordered totally asymmetric zero-range process to its critical law: a lower bound of order t^(-k/(k+1)), and no uniform rate for the averaged quenched distance
 
 Yitzchak Shmalo
 
