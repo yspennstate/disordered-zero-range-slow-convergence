@@ -1,0 +1,7 @@
+slope of log gap between t=5 and t=15: -0.078 +- 0.019
+slope of log gap between t=15 and t=40: -0.184 +- 0.028
+slope of log gap between t=40 and t=100: -0.237 +- 0.040
+slope of log gap between t=100 and t=200: -0.169 +- 0.078
+slope of log gap between t=200 and t=400: -0.227 +- 0.129
+slope of log gap between t=400 and t=1000: -0.373 +- 0.145
+weighted least-squares slope over t >= 100: -0.231 +- 0.038

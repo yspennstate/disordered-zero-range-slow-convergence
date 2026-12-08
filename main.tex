@@ -1,0 +1,470 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Geo}{\mathcal{G}}
+\newcommand{\tv}[1]{\|#1\|_{\mathrm{TV}}}
+
+\title[Slow convergence of a disordered zero-range process]{Slow convergence of the disordered totally asymmetric zero-range process to its critical law: a lower bound of order $t^{-k/(k+1)}$, and no uniform rate for the averaged quenched distance}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\begin{abstract}
+Consider the totally asymmetric nearest-neighbour zero-range process on $\mathbb Z$ in which a nonempty site $i$ sends one particle to $i+1$ at rate $A_i$, started from independent geometric occupations of mean $\rho$ above the critical density $\rho_*$. Andjel, Ferrari, Guiol and Landim proved that for almost every stationary ergodic environment the law of the process converges to the critical invariant measure. We give quantitative lower bounds for this convergence. For independent rates $A_i=c+bU_i^{1/k}$ with $k>1$ and $U_i$ uniform, the total variation distance $d(t)$ between the environment-averaged law of the occupation of the origin and the averaged critical marginal satisfies $\liminf_{t\to\infty}t^{k/(k+1)}d(t)\ge\kappa$ with an explicit $\kappa>0$; for $A_i=(1+\sqrt{U_i})/2$ and $\rho=3$ one can take $\kappa=\frac9{20}(16/(5\sqrt\pi))^{2/3}\approx0.6672$. The proof compares the stretch of $t^{k/(k+1)}$ sites behind the origin with a tandem of M/M/1 queues fed by the slowest site of the stretch; this length scale is the one found heuristically by Krug and rigorously, for the tagged particle current, by Grigorescu, Kang and Sepp\"al\"ainen. A heuristic and simulations suggest that $d(t)$ is in fact of the much larger order $t^{-1/(k+1)}$, which would make the bound far from sharp; we do not prove this, and the true order of $d(t)$ is open. For stationary renewal environments with the same one-site law we show that the environment-averaged quenched distance is at least $\frac{3}{50}\E(L-m)_+/\E L$ with $m=\lceil 2t+5\rceil$, where $L$ is the block length, so that no uniform rate of convergence exists over stationary ergodic environments with a fixed one-site law.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The model and the question}
+Let $\omega=(A_i)_{i\in\mathbb Z}$ be a stationary ergodic sequence of rates with values in $(c,1]$, where $c=\operatorname{ess\,inf}A_0>0$ and $\Pb(A_0<c+\epsilon)>0$ for every $\epsilon>0$. Given $\omega$, the totally asymmetric zero-range process moves one particle from a nonempty site $i$ to $i+1$ at rate $A_i$. For $0\le q<1$ write $\Geo_q$ for the geometric law on $\mathbb Z_+$ with $\Geo_q\{j,j+1,\dots\}=q^j$; its mean is $q/(1-q)$. For every $v\le c$ (the value $v=c$ is allowed because $A_i>c$) the product measure $\bigotimes_i\Geo_{v/A_i}$ is invariant~\cite[(1) and Theorem~2.1]{AFGL00}, and the largest of these, at $v=c$, has mean occupation
+\[
+ \rho_*=\E\Big[\frac{c}{A_0-c}\Big]
+\]
+per site. When $\rho_*<\infty$ there is a phase transition in the density~\cite{BFL96,KF96,Eva96}. Andjel, Ferrari, Guiol and Landim~\cite[Theorem~2.4]{AFGL00} proved that if the initial configuration has left density above $\rho_*$, then for almost every $\omega$ the law of the process converges weakly to the critical measure $\bigotimes_i\Geo_{c/A_i}$. The excess mass escapes to ever slower sites far upstream.
+
+We start from independent occupations $\eta_i(0)$ with law $\Geo_{\rho/(1+\rho)}$, of mean $\rho>\rho_*$, independent of $\omega$. Write $\mu_t^\omega$ for the law of $\eta_0(t)$ given $\omega$, $\mu_t=\E\mu_t^\omega$ for its average over environments and $\mu_*=\E\,\Geo_{c/A_0}$ for the averaged critical marginal, and put
+\[
+ d(t)=\tv{\mu_t-\mu_*},\qquad D(t)=\E\,\tv{\mu_t^\omega-\Geo_{c/A_0}},
+\]
+where $\tv{\mu-\nu}=\sup_B|\mu(B)-\nu(B)|$. Thus $d$ is the annealed distance and $D$ the average of the quenched one. Both tend to zero (Lemma~\ref{lem:conv}) and $d\le D$. We ask how fast.
+
+\subsection{Results}
+For independent rates with a power-law density near $c$ the answer is no faster than $t^{-k/(k+1)}$.
+
+\begin{theorem}\label{thm:iid}
+Let $A_i=c+bU_i^{1/k}$ with $(U_i)$ independent and uniform on $(0,1)$, $k>1$, $b>0$, $c>0$ and $c+b\le1$, so that $\rho_*=ck/(b(k-1))$. Let $\rho>\rho_*$ and put
+\[
+ \gamma=1+\frac1k,\qquad C=\frac bk\,\Gamma\Big(1+\frac1k\Big),\qquad \Delta=\rho-\rho_*,\qquad H=\E\Big[\Big(\rho-\frac c{A_0-c}\Big)_+\Big].
+\]
+Then for every $s>0$
+\begin{equation}\label{eq:main}
+ \liminf_{t\to\infty}t^{1/\gamma}d(t)\ \ge\ \frac{\Delta-Cs^{-\gamma}}{Hs},
+\end{equation}
+and therefore
+\[
+ \liminf_{t\to\infty}t^{k/(k+1)}d(t)\ \ge\ \frac{\gamma\Delta}{(\gamma+1)H}\Big(\frac{\Delta}{(\gamma+1)C}\Big)^{1/\gamma}>0 .
+\]
+\end{theorem}
+
+Here $1/\gamma=k/(k+1)$. The second bound is the maximum of the right side of~\eqref{eq:main}, attained at $s^\gamma=(\gamma+1)C/\Delta$.
+
+\begin{corollary}\label{cor:example}
+For $A_i=(1+\sqrt{U_i})/2$ and $\rho=3$ we have $\rho_*=2$ and
+\[
+ \liminf_{t\to\infty}t^{2/3}d(t)\ \ge\ \frac9{20}\Big(\frac{16}{5\sqrt\pi}\Big)^{2/3}=0.66720999\ldots .
+\]
+\end{corollary}
+
+Our second result shows that no rate at all holds uniformly over stationary ergodic environments, even with the one-site law of the rates and the initial law fixed. A stationary renewal environment is built from independent blocks of consecutive sites with independent lengths distributed as a positive integer variable $L$ with $\E L<\infty$; all sites of a block carry the same rate, and the rates of different blocks are independent, distributed as $(1+\sqrt U)/2$ and independent of the lengths. The block containing the origin is size-biased and the origin is placed uniformly in it (Section~\ref{sec:renewal}). The one-site law of the rates is then that of $(1+\sqrt U)/2$, so $c=1/2$ and $\rho_*=2$ as in Corollary~\ref{cor:example}.
+
+\begin{theorem}\label{thm:renewal}
+In a stationary renewal environment as above, with initial occupations of mean $\rho=3$, for every $t\ge0$ and $m=\lceil2t+5\rceil$
+\begin{equation}\label{eq:renewal}
+ D(t)\ \ge\ \frac3{50}\,\frac{\E(L-m)_+}{\E L}.
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{cor:slow}
+\begin{enumerate}
+\item If $\Pb(L=2^j)=2^{-j}/(j(j+1))$ for $j\ge1$ and $\Pb(L=1)=\log2$, then $\E L=1+\log 2$ and $D(t)\ge 3/(200h)$ with $h=\lceil\log_2(2\lceil2t+5\rceil)\rceil$, so $D(t)$ decays no faster than $1/\log t$.
+\item For every function $r>0$ with $r(t)\to0$ there is a law of $L$ for which $\limsup_{t\to\infty}D(t)/r(t)=\infty$.
+\end{enumerate}
+In both cases $D(t)\to0$ by Lemma~\ref{lem:conv}.
+\end{corollary}
+
+Theorem~\ref{thm:renewal} and Corollary~\ref{cor:slow} concern the quenched distance $D$. Whether the annealed distance $d$ can also be made arbitrarily slow is open (Problem~\ref{op:annealed}).
+
+\subsection{What was known and what is new}
+The qualitative convergence is due to Andjel, Ferrari, Guiol and Landim~\cite[Theorem~2.3 for a fixed environment and Theorem~2.4 for random ones]{AFGL00}; it answers, for this model, the convergence question posed as Problem~3 in Sepp\"al\"ainen's survey~\cite[Section~4]{Sep99}. Bahadoran, Mountford, Ravishankar and Saada extended it to bounded nondecreasing jump rates and partially asymmetric nearest-neighbour kernels, with a condition on the initial configuration that is sufficient~\cite[Theorem~2.2]{BMRS17} (under a convexity assumption (H)) and necessary~\cite[Theorem~2.2]{BMRS15}; they also showed that convergence can fail for totally asymmetric kernels with $p(1)<1$~\cite[Theorem~2.3]{BMRS15}, and studied hydrodynamics and quenched local equilibrium in the condensation regime~\cite{BMRS19,BMRS20,BMRS21}. The domination half of the convergence holds on $\mathbb Z^d$~\cite[Theorem~1]{FS07}, \cite[Theorem~2.1]{BMRS17}. None of these works gives a rate. The length scale $t^{k/(k+1)}$ behind Theorem~\ref{thm:iid} is known. In the equivalent exclusion process with particlewise disorder, Krug derived it heuristically as the coarsening length of platoons~\cite[Section~II.2]{Kru00} (see also~\cite{KF96,SK99}), Jain and Barma derived the same growth law $t^{(n+1)/(n+2)}$, with $n+1=k$, for the condensate in this zero-range process~\cite{JB03}, and Grigorescu, Kang and Sepp\"al\"ainen proved that the displacement $\sigma_0(t)$ of a tagged particle, which is the integrated current out of one site of our zero-range process, exceeds $ct$ by an amount of order $t^{k/(k+1)}$, with upper and lower bounds on the upper tail $\Pb(\sigma_0(t)-ct>zt^{k/(k+1)})$, $z>0$~\cite[Theorem~1, (2.2)--(2.3)]{GKS04}. Their method, which locates the slowest rate in a window of this length~\cite[Lemma~1]{GKS04}, is also the starting point of our proof. What is new here is the following: the total-variation lower bound~\eqref{eq:main} for the one-site law, with its constant; inequality~\eqref{eq:renewal} and the resulting absence of any uniform rate over stationary ergodic environments with a fixed one-site law; and the elementary observation $|\E J_0(t)-ct|\le\int_0^tD(s)\,ds$ (Proposition~\ref{prop:current}), which links the current studied in~\cite{GKS04} to $D$. No rate of convergence, upper or lower, was previously known for this process.
+
+\begin{remark}\label{rem:z2}
+Sepp\"al\"ainen's Problem~3~\cite[Section~4]{Sep99} asks, for a fixed environment and a spatially ergodic initial law of density $\rho$, whether the process converges weakly to an invariant measure $\nu^\alpha_\varphi$, and to the critical one if $\rho>\rho_*$. The survey states its hydrodynamic theorem under an irreducibility assumption on the kernel~\cite[(A.1)]{Sep99}, which Problem~3 does not repeat, and without it the answer can be negative for trivial reasons. On $\mathbb Z^2$ let particles jump only by $(1,0)$, at rate $A_{(x,y)}=M_y$ from an occupied site, where $(M_y)_{y\in\mathbb Z}$ are independent with the law of $(1+\sqrt U)/2$. The rate field is ergodic under the translations of $\mathbb Z^2$, since an event invariant under all of them is invariant under the vertical shift, which acts on $(M_y)$ as the shift of an independent sequence; its critical density is $\E[c/(A_0-c)]=2$, with $c=1/2$. Each row is a homogeneous totally asymmetric zero-range process with rate $M_y$, for which $\bigotimes\Geo_{3/4}=\bigotimes\Geo_{v/M_y}$ with $v=3M_y/4<M_y$ is invariant~\cite[Theorem~2.1]{AFGL00}, and the rows evolve independently. Hence, for every realisation of the rates, the product law $\bigotimes\Geo_{3/4}$, of density $3$, is invariant, and it is not of the form $\bigotimes_z\Geo_{\varphi/A_z}$ for any $\varphi$: such a measure gives occupation probability $\varphi/M_y$ in row $y$, which cannot equal $3/4$ in two rows with different rates. This kernel violates (A.1), so the example does not bear on Problem~3 as intended.
+\end{remark}
+
+\subsection{Sharpness}
+The proof of Theorem~\ref{thm:iid} detects only the excess mass $\Delta$. In the platoon picture of Section~\ref{sec:order} this mass sits, at time $t$, on about one site in $t^{k/(k+1)}$, in piles of size about $\Delta t^{k/(k+1)}$. In the same picture the bulk of the sites is also out of equilibrium: they are fed at the rate of the slowest site in the last $t^{k/(k+1)}$ sites upstream, which exceeds $c$ by order $t^{-1/(k+1)}$. This suggests that $d(t)$ is of order $t^{-1/(k+1)}$, much larger than $t^{-k/(k+1)}$ when $k>1$. Section~\ref{sec:order} gives the heuristic and simulations of the example of Corollary~\ref{cor:example} up to $t=1000$, in which estimates of $t^{2/3}d(t)$ grow steadily, to about $7$ at $t=1000$; it also shows that the lower bound $\limsup_{t\to\infty}t^{1/(k+1)}D(t)>0$ would follow from Theorem~1 of~\cite{GKS04} together with a bound on the negative part of the current. We have no proof that $d(t)$ is of larger order than $t^{-k/(k+1)}$, and its true order is open (Problem~\ref{op:order}).
+
+\section{Setting}\label{sec:setting}
+
+We use the construction of~\cite[Section~2]{AFGL00}. Given $\omega$, let $(N_i)_{i\in\mathbb Z}$ be independent Poisson processes, $N_i$ of rate $A_i$; when $N_i$ rings and site $i$ is occupied, one particle moves from $i$ to $i+1$. Almost surely, for every $x$ and $t$ some $y<x$ has no ring in $[0,t]$, so $\eta_x(t)$ depends on finitely many rings and initial values and the process is well defined for every initial configuration.
+
+For $q\in(0,1)$ and $v\in(0,1)$ put $G_q(v)=\lfloor\log v/\log q\rfloor$, and $G_0\equiv0$. If $V$ is uniform on $(0,1)$ then $\Pb(G_q(V)\ge j)=\Pb(V\le q^j)=q^j$, so $G_q(V)$ has law $\Geo_q$; and $q\mapsto G_q(v)$ is nondecreasing for each $v$. Let $(V_i)_{i\in\mathbb Z}$ be independent uniform variables, independent of $\omega$ and of the clocks, and set
+\[
+ X_i=\eta_i(0)=G_{q_\rho}(V_i),\qquad q_\rho=\frac\rho{1+\rho}.
+\]
+
+\begin{lemma}\label{lem:conv}
+Suppose that the assumptions of Section~1.1 hold, with $\rho_*<\infty$ and $\rho>\rho_*$. For almost every $\omega$, $\tv{\mu^\omega_t-\Geo_{c/A_0}}\to0$. Consequently $D(t)\to0$ and $d(t)\le D(t)$.
+\end{lemma}
+
+\begin{proof}
+The law of $\omega$ is stationary ergodic on $(c,1]$ with $\Pb(c<A_0<c+\epsilon)>0$ for all $\epsilon>0$, and $\lim_{v\uparrow c}\E[v/(A_0-v)]=\rho_*<\infty$ by monotone convergence. By the law of large numbers the initial configuration has left density $\rho>\rho_*$ almost surely. These are the hypotheses of~\cite[Theorem~2.4]{AFGL00}, whose limit $\nu_{p,c}$ is $\bigotimes_i\Geo_{c/A_i}$ by~\cite[(1)]{AFGL00}; ergodicity and $\Pb(A_0<c+\epsilon)>0$ give $\inf_iA_i=c$ almost surely, so $\nu_{p,c}$ is the critical measure of the realised environment. Weak convergence implies convergence of the one-site marginals pointwise on $\mathbb Z_+$, hence in total variation by Scheff\'e's lemma. Dominated convergence gives $D(t)\to0$, and $d\le D$ because $\mu_t-\mu_*=\E(\mu_t^\omega-\Geo_{c/A_0})$ and the norm is convex.
+\end{proof}
+
+\begin{lemma}\label{lem:mass}
+Under the same assumptions, $\E\eta_0(t)=\rho$ for every $t\ge0$.
+\end{lemma}
+
+\begin{proof}
+Let $J_x(t)$ be the number of jumps from $x$ to $x+1$ during $[0,t]$. Then $\eta_0(t)=X_0+J_{-1}(t)-J_0(t)$ and $J_x(t)\le N_x(t)$, so all terms are integrable, with $\E J_x(t)\le t$. The joint law of $(\omega,(V_i),(N_i))$ is invariant under the shift of $\mathbb Z$ and the construction commutes with the shift, so $\E J_{-1}(t)=\E J_0(t)$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:iid}}\label{sec:iid}
+
+Throughout this section the rates are as in Theorem~\ref{thm:iid}. Their distribution function is $F(x)=((x-c)/b)^k$ on $[c,c+b]$, and $\rho_*=(c/b)\E U^{-1/k}=ck/(b(k-1))$.
+
+\subsection{A tandem of queues behind the slowest site}
+Fix $n\ge1$. Let $i_*$ be the index of the smallest of $A_{-n},\dots,A_{-1}$, which is almost surely unique, and put $a=a_n=A_{i_*}$. Then $A_i>a$ for $i_*<i<0$, while $A_0$ may be larger or smaller than $a$.
+
+\begin{lemma}\label{lem:tandem}
+There is a process $Q$ on the same probability space such that, conditionally on $\omega$, $(Q(t))_{t\ge0}$ is the queue length of an M/M/1 queue started empty with arrival rate $a_n$ and service rate $A_0$, and almost surely, for all $t\ge0$,
+\begin{equation}\label{eq:dom}
+ \eta_0(t)\le Q(t)+S_n,\qquad S_n=X_0+\sum_{i=-n}^{-1}\big(X_i-G_{c/A_i}(V_i)\big)_+ .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Work conditionally on $\omega$. The sites $i_*+1,\dots,0$ form a tandem of queues: a particle can enter it only by a jump from $i_*$, which happens at a ring of $N_{i_*}$; site $i$ serves at the rings of $N_i$; and a particle that leaves $0$ never returns, the dynamics being totally asymmetric. So the actual process on $i_*+1,\dots,0$ is this tandem with initial contents $X_i$, service clocks $N_{i_*+1},\dots,N_0$ and an input that is a subset of the rings of $N_{i_*}$.
+
+Define the reference process $R$ on the same sites, with the same service clocks, with input all rings of $N_{i_*}$, and with initial contents $R_i(0)=G_{a/A_i}(V_i)$ for $i_*<i<0$ and $R_0(0)=0$. For $i_*<i<0$ the law of $R_i(0)$ is $\Geo_{a/A_i}$, the stationary law of an M/M/1 queue with arrival rate $a$ and service rate $A_i>a$. We claim that for $i_*\le i<0$ the departure process of site $i$ in $R$ (for $i=i_*$, the rings of $N_{i_*}$) is a Poisson process of rate $a$ on $[0,\infty)$ and a function of $N_{i_*},\dots,N_i$ and $V_{i_*+1},\dots,V_i$. For $i=i_*$ this is clear. If it holds for $i-1$, then site $i$ is an M/M/1 queue whose input is Poisson of rate $a$ and independent of its initial content $R_i(0)$ and of its clock $N_i$, and which starts in its stationary law; by Burke's theorem~\cite{Bur56} its departures on $[0,\infty)$ form a Poisson process of rate $a$. (The stationary birth--death chain is reversible, and the departures of the forward chain on $[0,T]$ are the arrivals of the reversed one.) This proves the claim, and with $i=-1$ (or directly when $i_*=-1$) it shows that site $0$ in $R$ receives a Poisson input of rate $a$ independent of $N_0$. Let $Q=R_0$; it is the claimed M/M/1 queue.
+
+Let $Z$ be the process on the same sites with the same clocks, input all rings of $N_{i_*}$, and $Z_i(0)=\max(X_i,R_i(0))$. Under common clocks the order between two configurations is preserved: if $\xi\le\zeta$ and $N_i$ rings, then either both move a particle from $i$, or only $\zeta$ does and $\zeta_i-1\ge0=\xi_i$; and an input received by $\xi$ is also received by $\zeta$. Hence $\eta_i(t)\le Z_i(t)$ and $R_i(t)\le Z_i(t)$ for $i_*<i\le0$. The total excess $\sum_{i_*<i\le0}(Z_i-R_i)$ is unchanged by an input (both receive it) and by a ring at an interior site (the moved particle, if moved by $Z$ only, stays in the tandem), and it can only decrease at a ring of $N_0$. Since each term is nonnegative,
+\[
+ \eta_0(t)\le Z_0(t)\le R_0(t)+\sum_{i_*<i\le0}\big(Z_i(0)-R_i(0)\big)=Q(t)+X_0+\sum_{i_*<i<0}\big(X_i-G_{a/A_i}(V_i)\big)_+ .
+\]
+Finally $a\ge c$ and $G_q(v)$ is nondecreasing in $q$, so $G_{a/A_i}(V_i)\ge G_{c/A_i}(V_i)$, and adding the nonnegative terms with $-n\le i\le i_*$ gives~\eqref{eq:dom}.
+\end{proof}
+
+The proof of~\eqref{eq:dom} involves the reference contents $R_i(0)$ only through the nonnegative differences $(X_i-R_i(0))_+$, so no moment of the stationary queues next to the minimum, whose means $a/(A_i-a)$ can be arbitrarily large, is needed.
+
+\subsection{The excess and the workload}
+
+\begin{lemma}\label{lem:excess}
+Each summand $Y_i=(X_i-G_{c/A_i}(V_i))_+$ of $S_n$ has mean $H$, and for every $\epsilon>0$
+\[
+ \lim_{n\to\infty}\E\big(S_n-(H+\epsilon)n\big)_+=0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Given $A_i$, the two quantiles $G_{q_\rho}(V_i)$ and $G_{c/A_i}(V_i)$ are ordered in the same direction for every value of $V_i$: the first is the larger exactly when $q_\rho\ge c/A_i$, that is, when $\rho\ge c/(A_i-c)$. Hence $\E[Y_i\mid A_i]=(\rho-c/(A_i-c))_+$ and $\E Y_i=H$. The $Y_i$ are independent and identically distributed, independent of $X_0$, and $0\le Y_i\le X_i$, so $\E e^{\theta Y_i}\le\E e^{\theta X_i}<\infty$ and $\E e^{\theta X_0}<\infty$ for $0\le\theta<\log(1/q_\rho)$. The function $\Lambda(\theta)=\log\E e^{\theta(Y_1-H)}$ is finite on this interval, with $\Lambda(0)=0$ and right derivative $0$ at $0$, so $\Lambda(\theta)\le\theta\epsilon/2$ for some small $\theta>0$. Using $x_+\le\theta^{-1}e^{\theta x}$,
+\[
+ \E\big(S_n-(H+\epsilon)n\big)_+\le\theta^{-1}\,\E e^{\theta X_0}\,e^{n(\Lambda(\theta)-\theta\epsilon)}\le\theta^{-1}\,\E e^{\theta X_0}\,e^{-n\theta\epsilon/2}\to0. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:workload}
+For $v>0$, $0<\theta\le1$ and $t>0$,
+\[
+ \E\big[(Q(t)-v)_+\mid\omega\big]\le\theta^{-1}e^{2t\theta^2-\theta v}+t(a_n-A_0)_+ ,
+\]
+and
+\[
+ I_n:=\E(a_n-A_0)_+=\int_c^{c+b}F(x)(1-F(x))^n\,dx=\frac bk\,B\Big(1+\frac1k,\,n+1\Big)\sim Cn^{-\gamma}\qquad(n\to\infty).
+\]
+\end{lemma}
+
+\begin{proof}
+Given $\omega$, let $N'$ and $N''$ be the arrival process and the potential service process of the queue $Q$, independent Poisson processes of rates $a=a_n$ and $A_0$, and $X(u)=N'(u)-N''(u)$. A queue started empty satisfies $Q(t)=X(t)-\min_{0\le u\le t}X(u)$, and since $u\mapsto X(t)-X((t-u)-)$ has the same law on $[0,t]$ as $X$, the variable $Q(t)$ has the law of $\sup_{0\le u\le t}X(u)$. Write $X(u)=M(u)+(a-A_0)u$ with $M$ a martingale; then $\sup_{u\le t}X(u)\le\sup_{u\le t}M(u)+t(a-A_0)_+$, and $(x+y-v)_+\le(x-v)_++y$ for $y\ge0$. For $0\le\theta\le1$,
+\[
+ \log\E e^{\theta M(u)}=u\big[a(e^\theta-1-\theta)+A_0(e^{-\theta}-1+\theta)\big]\le2u\theta^2,
+\]
+because $a,A_0\le1$, $e^\theta-1-\theta\le(e-2)\theta^2$ and $e^{-\theta}-1+\theta\le\theta^2/2$. Doob's inequality for the submartingale $e^{\theta M}$ gives $\Pb(\sup_{u\le t}M(u)\ge x\mid\omega)\le e^{2t\theta^2-\theta x}$, and integrating over $x\ge v$ gives the first claim.
+
+For the second, $a_n$ is the minimum of $n$ independent copies of $A_0$, independent of $A_0$, so $\E(a_n-A_0)_+=\int\Pb(A_0<x<a_n)\,dx=\int F(1-F)^n\,dx$, and only $c<x<c+b$ contributes. The substitution $u=F(x)$, $x=c+bu^{1/k}$, turns the integral into $\frac bk\int_0^1u^{1/k}(1-u)^n\,du=\frac bkB(1+\frac1k,n+1)$. Finally $B(\gamma,n+1)=\Gamma(\gamma)\Gamma(n+1)/\Gamma(n+1+\gamma)\sim\Gamma(\gamma)n^{-\gamma}$.
+\end{proof}
+
+The drift term is what fixes the scale: $tI_n$ is of order one exactly when $n$ is of order $t^{1/\gamma}=t^{k/(k+1)}$. Bounding $(a_n-A_0)_+$ by $a_n-c$ instead would lose a factor of order $n$.
+
+\subsection{The mass test}
+\begin{proof}[Proof of Theorem~\ref{thm:iid}]
+Note $H>0$, because $\Delta>0$ forces $\Pb(c/(A_0-c)<\rho)>0$. For $K>0$ the function $x\mapsto(x\wedge K)/K$ takes values in $[0,1]$, so its integrals against two probability measures differ by at most their total variation distance. By Lemma~\ref{lem:mass}, $\E[\eta_0(t)\wedge K]=\rho-\E(\eta_0(t)-K)_+$, while the integral of $x\wedge K$ against $\mu_*$ is at most the mean $\rho_*$ of $\mu_*$. Hence
+\begin{equation}\label{eq:test}
+ K\,d(t)\ge\Delta-\E(\eta_0(t)-K)_+ .
+\end{equation}
+Fix $s>0$ and $\epsilon>0$, let $n=\lfloor st^{1/\gamma}\rfloor$ and $K=(H+2\epsilon)n$. By~\eqref{eq:dom} and $(x+y-u-w)_+\le(x-u)_++(y-w)_+$,
+\[
+ \E(\eta_0(t)-K)_+\le\E\big(S_n-(H+\epsilon)n\big)_++\E(Q(t)-\epsilon n)_+ ,
+\]
+which uses only the marginal laws of $S_n$ and $Q(t)$; no independence between them is needed. The first term tends to $0$ by Lemma~\ref{lem:excess}. In Lemma~\ref{lem:workload} take $v=\epsilon n$ and $\theta=\epsilon n/(4t)$, which is at most $1$ for large $t$ since $1/\gamma<1$; then
+\[
+ \E(Q(t)-\epsilon n)_+\le\frac{4t}{\epsilon n}\exp\Big(-\frac{\epsilon^2n^2}{8t}\Big)+tI_n .
+\]
+Since $\gamma<2$, $n^2/t$ grows like $s^2t^{2/\gamma-1}$, a positive power of $t$, and the first term tends to $0$. By Lemma~\ref{lem:workload}, $tI_n\to Cs^{-\gamma}$. Inserting this in~\eqref{eq:test} and dividing by $K/t^{1/\gamma}\to(H+2\epsilon)s$ gives
+\[
+ \liminf_{t\to\infty}t^{1/\gamma}d(t)\ge\frac{\Delta-Cs^{-\gamma}}{(H+2\epsilon)s},
+\]
+and letting $\epsilon\downarrow0$ gives~\eqref{eq:main}. The function $s\mapsto(\Delta-Cs^{-\gamma})/(Hs)$ has derivative zero where $\Delta=(\gamma+1)Cs^{-\gamma}$, and its value there is the second bound of the theorem.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:example}]
+Here $b=c=\frac12$ and $k=2$, so $\gamma=\frac32$, $\rho_*=2$, $\Delta=1$ and $C=\frac14\Gamma(\frac32)=\sqrt\pi/8$. With $y=\sqrt U$, which has density $2y$ on $(0,1)$, $c/(A_0-c)=1/y$ and
+\[
+ H=\int_{1/3}^1\Big(3-\frac1y\Big)2y\,dy=\frac43 .
+\]
+The maximiser is $s_0=(5\sqrt\pi/16)^{2/3}$ and the maximum is $\frac{3}{5}\cdot\frac34\cdot(16/(5\sqrt\pi))^{2/3}=\frac9{20}(16/(5\sqrt\pi))^{2/3}=0.6672099922\ldots$.
+\end{proof}
+
+\begin{remark}\label{rem:constants}
+The script \texttt{code/constants.py} recomputes these constants to 20 digits ($\rho_*$, $H$ and $C$ by quadrature and in closed form, $s_0$, and the maximum both in closed form and on a grid), checks the Beta-integral formula for $I_n$ against quadrature for $k\in\{1.5,2,3\}$ and $n\in\{5,50,500\}$ and against a Monte Carlo estimate at $n=20$, and checks that $[(e^\theta-1-\theta)+(e^{-\theta}-1+\theta)]/\theta^2\le1.0862$ on $(0,1]$. Its output is \texttt{data/constants.txt}.
+\end{remark}
+
+\section{Renewal environments}\label{sec:renewal}
+
+Let $(L_j,M_j)_{j\in\mathbb Z}$ be independent pairs, $L_j$ distributed as $L$ (a positive integer with $\E L<\infty$) and $M_j$ distributed as $(1+\sqrt U)/2$, independent of $L_j$. Under the law $\Pb^0$ put block $j$ on the sites $[B_j,B_{j+1})$, where $B_0=0$ and $B_{j+1}-B_j=L_j$, and let $\xi_x=(A_x,\mathbf 1\{x\in\{B_j\}\})$, with $A_x=M_j$ on block $j$. Let $\theta_x$ denote the shift $(\theta_x\xi)_y=\xi_{x+y}$ and define the law $\Pb$ of the stationary field by
+\[
+ \Pb(E)=\frac1{\E L}\,\E^0\Big[\sum_{x=0}^{L_0-1}\mathbf 1_E(\theta_x\xi)\Big].
+\]
+Under $\Pb$ the block containing the origin has length $\ell$ with probability $\ell\,\Pb(L=\ell)/\E L$, the origin is uniformly distributed in it, the other blocks are independent copies, and the marks are independent of the lengths and positions; this is the description in Section~1. The rate field $(A_x)$ is a function of $\xi$.
+
+\begin{lemma}\label{lem:renewal}
+$\Pb$ is invariant and ergodic under the shift; $A_0$ has the law of $(1+\sqrt U)/2$; and $\Pb([-m,0]\text{ lies in one block})=\E(L-m)_+/\E L$ for every $m\ge0$.
+\end{lemma}
+
+\begin{proof}
+Shift invariance: $\Pb(\theta_1\xi\in E)=\E^0\big[\sum_{x=1}^{L_0}\mathbf 1_E(\theta_x\xi)\big]/\E L$, so $\Pb(\theta_1\xi\in E)-\Pb(\xi\in E)=\E^0[\mathbf 1_E(\theta_{L_0}\xi)-\mathbf 1_E(\xi)]/\E L=0$, because under $\Pb^0$ the field $\theta_{L_0}\xi$, seen from the start of block $1$, is again built from an independent sequence of blocks and has law $\Pb^0$. Ergodicity: let $E$ be shift invariant. Then $\Pb(E)=\E^0[L_0\mathbf 1_E(\xi)]/\E L$. Under $\Pb^0$, $\xi$ is a function of the independent sequence $(L_j,M_j)_j$, and shifting this sequence by one index replaces $\xi$ by $\theta_{L_0}\xi$; so $\mathbf 1_E(\xi)$ is invariant under the shift of an independent sequence and $\Pb^0(E)\in\{0,1\}$. If $\Pb^0(E)=0$ then $\Pb(E)=0$; if $\Pb^0(E)=1$ then $\Pb(E)=\E^0L_0/\E L=1$. The rate field is a factor of $\xi$ and is therefore ergodic too. The mark of the block of the origin is independent of its length and position, so $A_0$ has the law of $M_0$. Finally, $[-m,0]$ lies in the block of the origin exactly when the origin is at distance at least $m$ from the left end of its block, so the probability is $\sum_\ell\frac{\ell\Pb(L=\ell)}{\E L}\cdot\frac{(\ell-m)_+}{\ell}=\frac{\E(L-m)_+}{\E L}$.
+\end{proof}
+
+The environment satisfies the assumptions of Section~1.1 with $c=1/2$: the marks take values in $(1/2,1]$, $\Pb(A_0<1/2+\epsilon)>0$, and $\rho_*=\E[c/(A_0-c)]=2$ as in Corollary~\ref{cor:example}, since this depends only on the law of $A_0$. Since infinitely many independent marks are drawn, the realised infimum $\inf_xA_x$ equals $1/2$ almost surely, and it is this value that enters the quenched critical law $\Geo_{1/(2A_0)}$ in $D(t)$. So Lemma~\ref{lem:conv} applies and $D(t)\to0$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:renewal}]
+Let $\mathcal E$ be the event that $[-m,0]$ lies in one block and that this block has rate $a\ge4/5$. By Lemma~\ref{lem:renewal} and the independence of the mark, $\Pb(\mathcal E)=\Pb(\sqrt U\ge3/5)\,\E(L-m)_+/\E L=\frac{16}{25}\E(L-m)_+/\E L$.
+
+Fix $\omega\in\mathcal E$. Let $\eta^a$ be the homogeneous process with rate $a$ at every site, started from the same occupations $X_i$, using the clocks $N_{-m},\dots,N_0$ (which have rate $a$) on $[-m,0]$ and independent clocks of rate $a$ elsewhere. Since $X$ has the product law $\bigotimes\Geo_{3/4}=\bigotimes\Geo_{v/a}$ with $v=3a/4<a$, it is invariant for $\eta^a$~\cite[Theorem~2.1]{AFGL00}, so $\Pb(\eta^a_0(t)\ge1)=3/4$. The two processes agree at time $0$ and use the same clocks on $[-m,0]$. Let $\tau_x$ be the first time they differ at site $x$. For $-m<x\le0$, site $x$ changes only through its own rings, which act identically while both processes agree at $x$, and through jumps from $x-1$, which agree until a ring of $N_{x-1}$ after time $\tau_{x-1}$; rings of different clocks almost surely never coincide. Hence $\tau_0\le t$ requires rings of $N_{-m},N_{-m+1},\dots,N_{-1}$ at increasing times in $(0,t]$. The first such chain is completed at a sum of $m$ independent exponential times of rate $a$, so
+\[
+ \Pb(\tau_0\le t\mid\omega)\le\Pb\big(\mathrm{Pois}(at)\ge m\big)\le\Pb\big(\mathrm{Pois}(t)\ge m\big)\le e^{t}2^{-m}\le\frac{(e/4)^t}{32}\le\frac1{32},
+\]
+using $\Pb(\mathrm{Pois}(t)\ge m)\le\E2^{\mathrm{Pois}(t)}2^{-m}$ and $m\ge2t+5$. Therefore $\mu_t^\omega\{1,2,\dots\}\ge3/4-1/32$, while the quenched critical law gives $\Geo_{1/(2a)}\{1,2,\dots\}=1/(2a)\le5/8$. So $\tv{\mu_t^\omega-\Geo_{c/A_0}}\ge3/4-1/32-5/8=3/32$ on $\mathcal E$, and
+\[
+ D(t)\ge\frac3{32}\,\Pb(\mathcal E)=\frac3{50}\,\frac{\E(L-m)_+}{\E L}. \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:slow}]
+(1) $\sum_{j\ge1}2^{-j}/(j(j+1))=1-\log2$, from $\sum_jx^j/(j(j+1))=1+(1-x)\log(1-x)/x$ at $x=\frac12$, so $\Pb(L=1)=\log2$ and $\E L=\sum_j1/(j(j+1))+\log2=1+\log2<2$. For $j\ge h$ we have $2^j\ge2m$, hence $(2^j-m)_+\ge2^{j-1}$ and
+\[
+ \E(L-m)_+\ge\frac12\sum_{j\ge h}\frac1{j(j+1)}=\frac1{2h},\qquad D(t)\ge\frac3{50}\cdot\frac1{2h}\cdot\frac12=\frac3{200h}.
+\]
+(2) Choose $t_1<t_2<\dots$ with $t_j\ge j$ and $r(t_j)\le j^{-3}$, which is possible because $r(t)\to0$, and integers $L_1<L_2<\dots$ with $L_j\ge2m_j$, $m_j=\lceil2t_j+5\rceil$. Put $\Pb(L=L_j)=1/(L_j\,j(j+1))$ and $\Pb(L=1)=1-\sum_j\Pb(L=L_j)$; since $L_j\ge14$ the sum is at most $1/14$, and $\E L<\sum_j1/(j(j+1))+1=2$. For $i\ge j$, $L_i\ge L_j\ge2m_j$, so $(L_i-m_j)_+\ge L_i/2$ and
+\[
+ \E(L-m_j)_+\ge\frac12\sum_{i\ge j}\frac1{i(i+1)}=\frac1{2j},\qquad D(t_j)\ge\frac3{200j}\ge\frac3{200}\,j^2r(t_j).
+\]
+As $t_j\to\infty$, $\limsup_{t\to\infty}D(t)/r(t)=\infty$.
+\end{proof}
+
+\begin{remark}\label{rem:renewal-numbers}
+\texttt{code/constants.py} also checks the arithmetic of this section: the Poisson chain bound $\Pb(\mathrm{Pois}(t)\ge m)\le e^t2^{-m}\le1/32$ at several $t$, the fractions $3/32$, $16/25$ and $3/50$, the values $1-\log2$ and $1+\log2$ of part~(1), the exact right side of~\eqref{eq:renewal} against $3/(200h)$ for $t$ from $1$ to $10^8$ (for instance $0.0038$ against $0.0017$ at $t=100$), and a concrete instance of part~(2) with $r(t)=1/\log(t+e)$.
+\end{remark}
+
+\section{The order of \texorpdfstring{$d(t)$}{d(t)}}\label{sec:order}
+
+\subsection{A heuristic}
+We follow the platoon picture of Krug~\cite[Section~II.2]{Kru00} and of~\cite[Section~1]{GKS04}, translated to the zero-range process. In a stretch of $\ell$ sites the smallest rates exceed $c$ by order $b\ell^{-1/k}$, since $\Pb(A_0<c+x)=(x/b)^k$, and the two smallest differ by the same order. The excess mass of the stretch, about $\Delta\ell$, piles up behind the slowest sites, and the pile behind the second slowest drains into the slowest at a net rate of order $\ell^{-1/k}$, which takes a time of order $\ell^{1+1/k}$. So at time $t$ stretches of length up to $\ell(t)\asymp t^{k/(k+1)}$ have merged into single platoons, and the origin is fed at roughly the rate $\Phi_t$ of the slowest of the last $\ell(t)$ sites upstream, with
+\[
+ \Phi_t-c\asymp\ell(t)^{-1/k}\asymp t^{-1/(k+1)}.
+\]
+If $\eta_0(t)$ is close to $\Geo_{\Phi_t/A_0}$, then
+\[
+ \mu_*\{0\}-\mu_t\{0\}\approx\E\Big[\frac{\Phi_t-c}{A_0}\Big]\asymp t^{-1/(k+1)},
+\]
+and since $\mu_*\{0\}-\mu_t\{0\}\le d(t)$ this would give $d(t)\gtrsim t^{-1/(k+1)}$. Theorem~\ref{thm:iid} detects a different and smaller effect: the excess mass, on a fraction of order $1/\ell(t)$ of the sites in piles of order $\Delta\ell(t)$. The same heuristic gives $\E J_0(t)-ct\approx\int_0^t\E(\Phi_s-c)\,ds\asymp t^{k/(k+1)}$, the order in~\cite[Theorem~1]{GKS04}.
+
+\subsection{The current}
+The second relation can be turned into a rigorous link between $D$ and the current.
+
+\begin{proposition}\label{prop:current}
+Under the assumptions of Section~1.1, with $J_0(t)$ the number of jumps from $0$ to $1$ during $[0,t]$,
+\[
+ \big|\E J_0(t)-ct\big|\le\int_0^tD(s)\,ds .
+\]
+\end{proposition}
+
+\begin{proof}
+Given $\omega$, $J_0(t)-\int_0^tA_0\mathbf 1\{\eta_0(s)\ge1\}\,ds$ is a martingale, so $\E[J_0(t)\mid\omega]=\int_0^tA_0\,\mu^\omega_s\{1,2,\dots\}\,ds$. Under the quenched critical law, $A_0\Geo_{c/A_0}\{1,2,\dots\}=c$. Hence $|\E[J_0(t)\mid\omega]-ct|\le\int_0^tA_0\tv{\mu_s^\omega-\Geo_{c/A_0}}\,ds$, and $A_0\le1$. Average over $\omega$.
+\end{proof}
+
+For the rates of Theorem~\ref{thm:iid}, reflect $\mathbb Z$ so that particles move to the left. Then $\eta$ is the gap process of the exclusion process with particlewise rates of~\cite{GKS04}, with $F(p)=((p-c)/b)^k$, that is, $\nu=k-1>0$ and their constant $\kappa$ in assumption~(2.1) equals $\lambda:=b^{-k}$, initial gaps independent with mean $u=\rho>u_*=\rho_*$ and finite variance, and $J_0(t)=\sigma_0(t)$, the displacement of the tagged particle. Their lower bound~\cite[Theorem~1, (2.3)]{GKS04} gives $\liminf_t\Pb\big(J_0(t)-ct>zt^{k/(k+1)}\big)\ge\exp(-\lambda z^{k+1}/\Delta)$ for every $z>0$, and Fatou's lemma gives
+\[
+ \liminf_{t\to\infty}t^{-k/(k+1)}\E\big(J_0(t)-ct\big)_+\ge\int_0^\infty e^{-\lambda z^{k+1}/\Delta}dz=\Gamma\Big(1+\frac1{k+1}\Big)\Big(\frac\Delta\lambda\Big)^{1/(k+1)}=:\kappa_1 .
+\]
+If in addition $\E(J_0(t)-ct)_-=o(t^{k/(k+1)})$, Proposition~\ref{prop:current} gives $\liminf_tt^{-k/(k+1)}\int_0^tD\ge\kappa_1$, and since $\int_0^ts^{-1/(k+1)}ds=\gamma t^{k/(k+1)}$ this forces
+\[
+ \limsup_{t\to\infty}t^{1/(k+1)}D(t)\ge\kappa_1/\gamma ,
+\]
+a bound of the heuristic order. We do not have the estimate on the negative part (Problem~\ref{op:current}). The bound would concern $D$, not $d$.
+
+\subsection{Simulations}
+Table~\ref{tab:sim} shows Monte Carlo estimates for the example of Corollary~\ref{cor:example}, with a fresh environment for each sample. The estimate $\hat d$ is the plug-in total variation distance between the empirical law of $\eta_0(t)$ and $\mu_*$, which is computed by quadrature; it is biased upwards by sampling noise, and the column ``floor'' gives the same plug-in distance for a sample of the same size drawn from $\mu_*$ itself. The column $\hat g$ estimates the gap $\mu_*\{0\}-\mu_t\{0\}$, a lower bound for $d(t)$ without this bias, with $\mu_*\{0\}=2\log2-1=0.38629$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrcccccc}
+$t$ & $N$ & $\E\eta_0(t)$ & $\hat d$ & floor & $t^{2/3}\hat d$ & $\hat g$ & $t^{1/3}\hat g$\\
+\hline
+5 & 60000 & 2.993 (0.014) & 0.175 & 0.005 & 0.51 & 0.130 (0.002) & 0.22\\
+15 & 60000 & 2.995 (0.015) & 0.165 & 0.006 & 1.01 & 0.120 (0.002) & 0.30\\
+40 & 40000 & 2.963 (0.019) & 0.140 & 0.005 & 1.63 & 0.100 (0.002) & 0.34\\
+100 & 40000 & 3.013 (0.022) & 0.118 & 0.006 & 2.54 & 0.080 (0.002) & 0.37\\
+200 & 20000 & 3.054 (0.036) & 0.102 & 0.010 & 3.47 & 0.072 (0.003) & 0.42\\
+400 & 10000 & 2.987 (0.053) & 0.087 & 0.012 & 4.73 & 0.061 (0.005) & 0.45\\
+1000 & 10000 & 3.020 (0.068) & 0.069 & 0.010 & 6.87 & 0.043 (0.005) & 0.43
+\end{tabular}
+\caption{Monte Carlo for $A=(1+\sqrt U)/2$, $\rho=3$; $N$ samples per row, standard errors in parentheses.}\label{tab:sim}
+\end{table}
+
+The mean stays at $3$ within two standard errors, as Lemma~\ref{lem:mass} requires. The product $t^{2/3}\hat d$ grows steadily, from $0.51$ at $t=5$ to $6.9$ at $t=1000$, and so does $t^{2/3}\hat g$, which is free of the upward bias and reaches $4.3\pm0.5$ at $t=1000$, against the bound $0.667$ of Corollary~\ref{cor:example}. Since $\hat g$ estimates a lower bound for $d(t)$, the data give no sign that $d(t)$ is of order $t^{-2/3}$, and they indicate that~\eqref{eq:main} is not sharp. The gap decays slowly: its local logarithmic slope is $-0.08$ between $t=5$ and $t=15$, between $-0.17$ and $-0.24$ on the intervals from $t=15$ to $t=400$, and $-0.37\pm0.15$ between $t=400$ and $t=1000$, and a weighted fit over $t\ge100$ gives $-0.23\pm0.04$, shallower than the heuristic $-1/3$. The gap starts at $\mu_*\{0\}-\frac14=0.136$ at $t=0$, so these times are probably still in a crossover; the simulations do not determine the exponent of $d(t)$.
+
+\begin{remark}\label{rem:sim}
+The table is produced by \texttt{code/sim\_zrp.py}, run by \texttt{code/run\_sims.sh}; the output lines are in \texttt{data/sim\_runs.txt} and \texttt{data/sim\_t1000.txt}. The program simulates the process on the sites $-W,\dots,0$ with no input at $-W$, by uniformisation, with the window size $W=\lceil3t\rceil+30$ (and $W=\lceil t+8\sqrt t\rceil+30$ at $t=1000$), printed as \texttt{L}. By the argument in the proof of Theorem~\ref{thm:renewal}, $\eta_0(t)$ is then exact except on an event of probability at most $\Pb(\mathrm{Pois}(t)\ge W)$, which the program prints and which is below $10^{-17}$ in every row. The slopes quoted above are computed by \texttt{code/slopes.py} from these files, with output \texttt{data/slopes.txt}.
+\end{remark}
+
+\section*{Open problems}
+
+\begin{enumerate}
+\item\label{op:order} \emph{The order of $d(t)$.} For the rates of Theorem~\ref{thm:iid}, is $0<\liminf_{t\to\infty}t^{1/(k+1)}d(t)$ and $\limsup_{t\to\infty}t^{1/(k+1)}d(t)<\infty$? Is at least $t^{k/(k+1)}d(t)\to\infty$? The proof stops at the mass test~\eqref{eq:test}: the test function $(x\wedge K)/K$ only detects the excess mass above level $K$, and the tandem coupling of Lemma~\ref{lem:tandem} gives only an upper bound on $\eta_0(t)$. A lower bound on $\mu_t\{1,2,\dots\}$, which is what the heuristic of Section~\ref{sec:order} predicts to be off by order $t^{-1/(k+1)}$, needs a comparison from below, and the input of the actual tandem is the thinning of $N_{i_*}$ by the event $\{\eta_{i_*}\ge1\}$, which the coupling does not control.
+
+\item\label{op:upper} \emph{Any upper bound.} Is there an explicit $r(t)\to0$, for instance $r(t)=t^{-\delta}$, with $D(t)\le r(t)$ for the rates of Theorem~\ref{thm:iid}? Corollary~\ref{cor:slow} shows that such a bound must use more than the one-site law of the rates. The proofs here give only lower bounds, and the convergence proof of~\cite[Theorems~2.3 and~2.4]{AFGL00} passes through tightness and the domination of every limit point~\cite[Proposition~2.2]{AFGL00}, which carries no rate.
+
+\item\label{op:current} \emph{The negative part of the current.} Is $\E(J_0(t)-ct)_-=o(t^{k/(k+1)})$ for the rates of Theorem~\ref{thm:iid}? By Proposition~\ref{prop:current} and~\cite[Theorem~1]{GKS04} this would give $\limsup_tt^{1/(k+1)}D(t)>0$. Letting $z\downarrow0$ in~\cite[(2.3)]{GKS04} shows that $t^{-k/(k+1)}(J_0(t)-ct)_-\to0$ in probability, so what is missing is uniform integrability; since $0\le(J_0(t)-ct)_-\le ct$, it would suffice to show $\Pb\big(J_0(t)<ct-\epsilon t^{k/(k+1)}\big)=o(t^{-1/(k+1)})$ for every $\epsilon>0$. Theorem~1 of~\cite{GKS04} bounds only the upper tail; a lower-tail estimate of this strength, perhaps from the variational formula~\cite[(3.4)]{GKS04}, is needed. Even then the conclusion would concern $D$ and not $d$.
+
+\item\label{op:annealed} \emph{Annealed slow convergence.} Among stationary ergodic environments with the one-site law of $(1+\sqrt U)/2$ and initial occupations of mean $3$, can the annealed distance $d(t)$ tend to zero arbitrarily slowly? The proof of Theorem~\ref{thm:renewal} stops at the averaging over environments: on the event that $[-m,0]$ lies in one block, the quenched law of $\eta_0(t)$ is within total variation $1/32$ of $\Geo_{3/4}$ whatever the mark, while this event is independent of the mark $A_0$, so $\mu_*$ is unchanged by conditioning on it; off this event nothing is known about the law of $\eta_0(t)$. The deviations on and off this event could cancel in the averaged one-site law.
+
+\item\label{op:fugacity} \emph{The local fugacity.} For the rates of Theorem~\ref{thm:iid}, is $\E\inf_{c\le\varphi<A_0}\tv{\mu_t^\omega-\Geo_{\varphi/A_0}}=o(t^{-1/(k+1)})$? If so, does $t^{1/(k+1)}(\Phi_t-c)$ converge in law for every $\omega$-measurable $\Phi_t\in[c,A_0)$ with $\E\tv{\mu_t^\omega-\Geo_{\Phi_t/A_0}}=o(t^{-1/(k+1)})$? The heuristic of Section~\ref{sec:order} suggests that $\Phi_t$ is close to the minimum rate over a window of random length of order $t^{k/(k+1)}$ upstream of the origin. The proof of Lemma~\ref{lem:tandem} stops short of this: its reference queue is fed at the minimum rate $a_n$ over a window whose length $n$ is a free parameter rather than the length selected by the dynamics, and the comparison goes in one direction only.
+\end{enumerate}
+
+To our knowledge (literature as of December 2026) none of these questions has been settled.
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+The programs of Remarks~\ref{rem:constants}, \ref{rem:renewal-numbers} and~\ref{rem:sim} are in the directory \texttt{code/} that accompanies this paper, and their outputs are in \texttt{data/}.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. Theorems~\ref{thm:iid} and~\ref{thm:renewal}, their corollaries, the example of Remark~\ref{rem:z2} and their proofs were produced by an agent running OpenAI's Codex (GPT-6.2). Other AI agents checked the proofs independently; the heuristic, Proposition~\ref{prop:current} and the first simulations of Section~\ref{sec:order} come from one of these checks. An agent running Anthropic's Claude wrote the text and the programs that accompany it. No proof assistant was used. The model, its phase transition and the convergence theorem are due to Benjamini, Ferrari and Landim~\cite{BFL96}, Krug and Ferrari~\cite{KF96}, Evans~\cite{Eva96} and Andjel, Ferrari, Guiol and Landim~\cite{AFGL00}; the length scale $t^{k/(k+1)}$ is due to Krug~\cite{Kru00} and to Jain and Barma~\cite{JB03}, and its rigorous form for the tagged particle, with the method of the slowest rate in a window, to Grigorescu, Kang and Sepp\"al\"ainen~\cite{GKS04}; the output theorem for the M/M/1 queue is Burke's~\cite{Bur56}; these results are theirs. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{AFGL00}
+E.~D.~Andjel, P.~A.~Ferrari, H.~Guiol and C.~Landim,
+\emph{Convergence to the maximal invariant measure for a zero-range process with random rates},
+Stochastic Process.\ Appl.\ \textbf{90} (2000), 67--81. \url{https://doi.org/10.1016/S0304-4149(00)00037-5}
+
+\bibitem{BMRS15}
+C.~Bahadoran, T.~Mountford, K.~Ravishankar and E.~Saada,
+\emph{Supercriticality conditions for asymmetric zero-range process with sitewise disorder},
+Braz.\ J.\ Probab.\ Stat.\ \textbf{29} (2015), 313--335. \url{https://doi.org/10.1214/14-BJPS273}
+
+\bibitem{BMRS17}
+C.~Bahadoran, T.~Mountford, K.~Ravishankar and E.~Saada,
+\emph{Supercritical behavior of asymmetric zero-range process with sitewise disorder},
+Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{53} (2017), 766--801. \url{https://doi.org/10.1214/15-AIHP736}
+
+\bibitem{BMRS19}
+C.~Bahadoran, T.~Mountford, K.~Ravishankar and E.~Saada,
+\emph{Quenched convergence and strong local equilibrium for asymmetric zero-range process with site disorder},
+Probab.\ Theory Related Fields \textbf{176} (2020), 149--202. \url{https://doi.org/10.1007/s00440-019-00916-2}
+
+\bibitem{BMRS20}
+C.~Bahadoran, T.~Mountford, K.~Ravishankar and E.~Saada,
+\emph{Hydrodynamics in a condensation regime: the disordered asymmetric zero-range process},
+Ann.\ Probab.\ \textbf{48} (2020), 404--444. \url{https://doi.org/10.1214/19-AOP1365}
+
+\bibitem{BMRS21}
+C.~Bahadoran, T.~S.~Mountford, K.~Ravishankar and E.~Saada,
+\emph{Zero-range process in random environment},
+in: From Particle Systems to Partial Differential Equations, Springer Proc.\ Math.\ Stat., Springer, 2021, 51--77. \url{https://doi.org/10.1007/978-3-030-69784-6_4}
+
+\bibitem{BFL96}
+I.~Benjamini, P.~A.~Ferrari and C.~Landim,
+\emph{Asymmetric conservative processes with random rates},
+Stochastic Process.\ Appl.\ \textbf{61} (1996), 181--204. \url{https://doi.org/10.1016/0304-4149(95)00077-1}
+
+\bibitem{Bur56}
+P.~J.~Burke,
+\emph{The output of a queuing system},
+Oper.\ Res.\ \textbf{4} (1956), 699--704. \url{https://doi.org/10.1287/opre.4.6.699}
+
+\bibitem{Eva96}
+M.~R.~Evans,
+\emph{Bose--Einstein condensation in disordered exclusion models and relation to traffic flow},
+Europhys.\ Lett.\ \textbf{36} (1996), 13--18. \url{https://doi.org/10.1209/epl/i1996-00180-y}
+
+\bibitem{FS07}
+P.~A.~Ferrari and V.~V.~Sisko,
+\emph{Escape of mass in zero-range processes with random rates},
+in: Asymptotics: Particles, Processes and Inverse Problems, IMS Lecture Notes Monogr.\ Ser.\ \textbf{55}, 2007, 108--120. \url{https://doi.org/10.1214/074921707000000300}
+
+\bibitem{GKS04}
+I.~Grigorescu, M.~Kang and T.~Sepp\"al\"ainen,
+\emph{Behavior dominated by slow particles in a disordered asymmetric exclusion process},
+Ann.\ Appl.\ Probab.\ \textbf{14} (2004), 1577--1602. \url{https://doi.org/10.1214/105051604000000387}
+
+\bibitem{JB03}
+K.~Jain and M.~Barma,
+\emph{Dynamics of a disordered, driven zero-range process in one dimension},
+Phys.\ Rev.\ Lett.\ \textbf{91} (2003), 135701. \url{https://doi.org/10.1103/PhysRevLett.91.135701}
+
+\bibitem{KF96}
+J.~Krug and P.~A.~Ferrari,
+\emph{Phase transitions in driven diffusive systems with random rates},
+J.\ Phys.\ A \textbf{29} (1996), L465--L471. \url{https://doi.org/10.1088/0305-4470/29/18/004}
+
+\bibitem{Kru00}
+J.~Krug,
+\emph{Phase separation in disordered exclusion models},
+Braz.\ J.\ Phys.\ \textbf{30} (2000), 97--104. \url{https://doi.org/10.1590/S0103-97332000000100009}
+
+\bibitem{Sep99}
+T.~Sepp\"al\"ainen,
+\emph{Recent results and open problems on the hydrodynamics of disordered asymmetric exclusion and zero-range processes},
+Resenhas IME-USP \textbf{4} (1999), 1--15. arXiv:math/9906194.
+
+\bibitem{SK99}
+T.~Sepp\"al\"ainen and J.~Krug,
+\emph{Hydrodynamics and platoon formation for a totally asymmetric exclusion model with particlewise disorder},
+J.\ Stat.\ Phys.\ \textbf{95} (1999), 525--567.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,1 @@
+t=1000 seed=17 N=10000 L=1283 mean_eta0=3.0197 se_mean=0.0680 d_hat=0.0687 noise_floor=0.0100 t23_d_hat=6.8655 P0=0.3429 se_P0=0.0047 Pcrit0=0.386294 gap=0.0434 t13_gap=0.4339 t23_gap=4.3394 trunc_bound=5.60e-18
